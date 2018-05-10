@@ -1,16 +1,22 @@
 1.0	Objective
 
 
-For ICP Deep Learning 5, the objective is to understand the following:
+For ICP Deep Learning 7, the objective is to understand the following:
 
 
-1.1	Write the code that will plot the graph, the accuracy, and the loss on tensorboard. Adjust the parameters learning rate, n_input, and n_hidden and note the differences in accuracy and loss. Lastly, modify the code to be a two stack LSTM and note the differences in accuracy and loss.
+1.1	Write the code that will play the game CartPole. The code should not consider DQN. Compare the scores obtained using this code versus the code using DQN.
+
+
+1.2	Write the code that will play the game MountainCar-v0. The code should not consider DQN. Compare the score obtained using this code versus the code using DQN.
 
 
 2.0	Features
 
 
-2.1	Question 1: This program demonstrates how accuracy and loss of a model is affected when changing the learning rate, n_input and n_hidden parameters as well as using two stack LSTM instead of one stack LSTM. In addition, the original source code was modified to plot the graph, the accuracy, and the loss on tensorboard.
+2.1	Question 1: This program demonstrates how score obtained for CartPole not using DQN is low.
+
+
+2.2	Question 1: This program demonstrates how score obtained for MountainCar-v0 not using DQN is low.
 
 
 3.0	Configuration
@@ -25,57 +31,44 @@ Spyder was used for the programing which was installed on Windows 10. The operat
 4.1	Question 1
 
 
-Modify the source code to plot the graph, accuracy, and loss on tensorboard. The code should also be adjusted to use a two stack LSTM instead of one. The difference in accuracy and loss should be noted. In addition, note the changes in accuracy and loss when the parameters learning rate, n_input, and n_hidden are modified.
+Modify the original source code to remove DQN. Run the modify code and discuss the difference between the scores.
 
 
 4.1.1	Approach
 
 
-To write the graph to tensorboard the following pieces of code needs to be added to the session portion of the code:
+The original source code implements DQN. DQN allows a computer to learn from the previous iteration. If the source code is run as is the score is high. However, to demonstrate what happens when the game is played without the computer learning from the previous round the following pieces of code are commented out:
 
 
-writer = tf.summary.FileWriter('./graphs', session.graph)
-writer.close()
-
-
-To plot the accuracy and loss the following code needs to be added to the initializion steps:
-
-
-tf.summary.scalar ("loss",cost)
-tf.summary.scalar("accuracy", accuracy)
-merged_summary_op = tf.summary.merge_all()
-
-
-In the session portion of the code the following lines should be added for plotting the accuracy and loss:
-
-
-summary_writer = tf.summary.FileWriter('./graphs', graph=tf.get_default_graph())
-_, acc, loss, onehot_pred, summary = session.run([optimizer, accuracy, cost, pred, merged_summary_op], \ feed_dict={x: symbols_in_keys, y: symbols_out_onehot})
-summary_writer.add_summary(summary, step)
-
-
-To access the graphs on tensorboard, run the code first. Once the code has run, Tensorboard will need to be launched. To do this enter the following line into the command line and open LocalHost:6006.
-
-
-tensorboard --logdir="./graphs" --port 6006
-
-
-Adjusting the parameter learning rate does affect the accuracy and loss of the model. When the learning rate is increased the accuracy increases and the loss decreases. The accuracy significantly increases when increasing the n_learn and n_hidden parameter. The loss decreases as well when increasing the n_learn and n_hidden parameter.
-
-
-To implement two stack LSTM the following code should be used:
-
-
-rnn_cell = rnn.MultiRNNCell([rnn.BasicLSTMCell(n_hidden),rnn.BasicLSTMCell(n_hidden)])
-
-
-The accuracy is higher, and the loss is lower when using two stack LSTM compared to a one stack LSTM model.  However, the timeframe to run a two stack LSTM was three times as long compared to a one stack LSTM.
+        if len(agent.memory) > batch_size:
+            agent.replay(batch_size)
 
 
 4.1.2	Full Source Code
 
 
 https://github.com/plfoley10/ICP-4-21-2018/blob/master/Source%20Code/rnn_words.py
+
+
+4.2	Question 2
+
+
+Write a program that plays the game MountainCar-v0. Modify the code to remove DQN and discuss the difference between the scores.
+
+
+4.2.1	Approach
+
+
+The goal of MountainCar-v0 is to drive the car up the mountain. By using DQN the program can learn from the previous iteration. By allowing the computer to learn the computer eventually is able to get the car to the top of the mountain. However, if DQN is removed the computer will not be able to beat the game after 1,000 attempts. To modify the code to remove DQN the following code was commented out:
+
+
+dqn_agent.replay()
+
+
+4.1.2	Full Source Code
+
+
+https://github.com/plfoley10/ICP-5-5-2018/tree/master/Source
 
 
 5.0	Deployment
